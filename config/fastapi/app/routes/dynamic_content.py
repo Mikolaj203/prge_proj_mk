@@ -1,6 +1,7 @@
 import os
 from fastapi import APIRouter
 from sqlalchemy import create_engine, text
+import psycopg2
 
 db_name = os.getenv("POSTGRES_DB")
 db_user = os.getenv("POSTGRES_USER")
