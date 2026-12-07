@@ -56,6 +56,21 @@ services:
     ports:
       - 10004:10000
 
+  node:
+    build:
+      context: ..
+      dockerfile: docker/node/Dockerfile
+    image: 'node_prge'
+    container_name: 'node_prge'
+    volumes:
+      - ../config/node/frontend/src:/app/src
+      - ../config/node/frontend/package.json:/app/package.json
+      - ../config/node/frontend/package-lock.json:/app/package-lock.json
+    ports:
+      - 3000:3000
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
 
 volumes:
   postgis-data:
