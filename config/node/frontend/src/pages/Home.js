@@ -11,8 +11,11 @@ function Home(){
                 Geoportal tematyczny poświęcony danym przestrzennym
             </Typography>
             <Button
+                className='home__button'
                 component ={Link}
                 to="/services"
+                variant='contained'
+                size = 'large'
             >
                 START
             </Button>

@@ -3,3 +3,28 @@
   justify-content: center;
   align-items: center;
 }
+
+
+
+//media query screen shortcut
+
+$breakpoint-xs:300px;
+$breakpoint-md:768px;
+$breakpoint-lg:1200px;
+
+@mixin respond($breakpoint){
+  @if $breakpoint == md {
+    @media (min-width: $breakpoint-md){
+      @content
+    }
+  } @else if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg){
+      @content
+    }
+  }
+  @else if $breakpoint == xs {
+    @media (min-width: $breakpoint-xs){
+      @content
+    }
+  }
+}

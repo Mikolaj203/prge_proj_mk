@@ -3,6 +3,30 @@
   color: $secondary-color;
   height: 100vh;
 
+
+  .home_button {
+    margin-top: 20px;
+  }
   @include flex-center;
+
+  @include respond(xs) {
+    .home{
+      margin: 20px;
+      padding: 50px;
+    }
+  }
+
+  @include respond(md) {
+    background-color: $secondary-color
+  }
+
+  @include respond(lg) {
+    background-color: red;
+    .home__title{
+      color:blue;
+      font-size: 32px;
+      font-weight: bold;
+    }
+  }
 
 }
