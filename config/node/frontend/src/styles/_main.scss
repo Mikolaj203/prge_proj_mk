@@ -1,5 +1,8 @@
 .app {
-  background-color: #202025;
-  color: #e1e1e1;
+  background-color: $background-color;
+  color: $secondary-color;
+  height: 100vh;
+
+  @include flex-center;
 
 }
