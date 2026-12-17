@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <userRegistry version="1.0" xmlns="http://www.geoserver.org/security/users">
     <users>
-        <user enabled="true" name="prge" password="digest1:MHt2PA9GGVE0+tun4dcHAHSyObajZfRTVnqfuKHA/ovv7HQFpZYp/aVVhxxjOV95"/>
+        <user enabled="true" name="prge" password="digest1:yMIVwRqfn6SYKX8KaPagqL0YxGfvQn47VEtq0/5J8Y3AbzjLIjuOxUfYgMhOl/34"/>
     </users>
     <groups/>
 </userRegistry>
