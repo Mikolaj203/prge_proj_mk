@@ -54,6 +54,15 @@ services:
     ports:
       - ${FASTAPI_PORT}:10000
 
+  nginx:
+    build:
+      context: ..
+      dockerfile: docker/nginx/Dockerfile_local
+    image: "nginx_prge"
+    container_name: "nginx_prge"
+    ports:
+      - 8080:80
+
 
 volumes:
   postgis-data:
