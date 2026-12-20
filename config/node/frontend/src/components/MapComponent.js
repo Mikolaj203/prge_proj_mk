@@ -28,6 +28,18 @@ function MapComponent() {
                     serverType: 'geoserver',
                     transition: 0
                 })
+            }),
+            new TileLayer({
+                source:new TileWMS({
+                    url: 'http://localhost:9004/geoserver/prge/wms?',
+                    params: {
+                        //http://localhost:9004/geoserver/prge/wms?service=WMS&version=1.1.0&request=GetMap&layers=prge%3Aopatow&bbox=7529390.279574999%2C5628999.039713467%2C7529574.647756297%2C5629230.178206831&width=612&height=768&srs=EPSG%3A2178&styles=&format=application/openlayers
+                        'LAYERS': 'prge:opatow',
+                        'TILED': true
+                    },
+                    serverType: 'geoserver',
+                    transition: 0
+                })
             })
             ],
             view: new View(
