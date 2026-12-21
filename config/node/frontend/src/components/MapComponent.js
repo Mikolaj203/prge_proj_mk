@@ -12,6 +12,10 @@ import Style from 'ol/style/Style';
 import Stroke from 'ol/style/Stroke';
 import Fill from 'ol/style/Fill';
 import GeoJSON from 'ol/format/GeoJSON';
+import LayerSwitcher from 'ol-layerswitcher'
+import LayerGroup from "ol/layer/Group";
+import './MapComponent.css'
+import 'ol-layerswitcher/dist/ol-layerswitcher.css'
 
 function MapComponent() {
 
@@ -22,7 +26,21 @@ function MapComponent() {
     useEffect(()=>{
         const map = new Map({
             target: mapRef.current,
-            layers: [new TileLayer({source: new OSM()}),
+            layers: [
+
+                new LayerGroup({
+                    title: 'mapa bazowa OSM',
+                    layers:[
+                        //WMS OSM
+                        new TileLayer({
+                          source: new OSM(),
+                        })
+                    ]
+                }),
+
+
+
+                new TileLayer({source: new OSM()}),
             new TileLayer({
                 source:new TileWMS({
                     url: 'http://localhost:9004/geoserver/prge/wms?',
@@ -76,7 +94,23 @@ function MapComponent() {
                     center: [21,52.23], zoom: 6
                 }
             )
+
+
+
+        });
+
+        const layerSwitcher = new LayerSwitcher({
+            activation: 'click',
+            startActive: true,
+            groupSelectStyle: 'children',
+            reverse: true
         })
+        map.addControl(layerSwitcher)
+
+        return()=>{
+            map.removeControl(layerSwitcher)
+            map.setTarget(null)
+        }
 
     },[])
 
