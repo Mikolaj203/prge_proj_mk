@@ -6,6 +6,12 @@ import View from 'ol/View';
 import {TileWMS} from 'ol/source';
 import {useGeographic} from 'ol/proj';
 import 'ol/ol.css';
+import VectorLayer from 'ol/layer/Vector';
+import VectorSource from 'ol/source/Vector';
+import Style from 'ol/style/Style';
+import Stroke from 'ol/style/Stroke';
+import Fill from 'ol/style/Fill';
+import GeoJSON from 'ol/format/GeoJSON';
 
 function MapComponent() {
 
@@ -40,7 +46,30 @@ function MapComponent() {
                     serverType: 'geoserver',
                     transition: 0
                 })
+            }),
+            //WFS kafelki
+            new VectorLayer({
+                title: 'kafelki WFS',
+                source: new VectorSource({
+                    format: new GeoJSON(),
+                    url: 'http://localhost:9004/geoserver/prge/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=prge%3Akoszalin&outputFormat=application%2Fjson&maxFeatures=50&srsName=EPSG:4326'
+                }),
+                style: new Style({
+                    stroke: new Stroke({
+                        color: '#1b72e1',
+                        width: 2
+
+                    }),
+                    fill: new Fill({
+                        color: '#30507a'
+                    })
+                })
             })
+
+
+
+
+
             ],
             view: new View(
                 {

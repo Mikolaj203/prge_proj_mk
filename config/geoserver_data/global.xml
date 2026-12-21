@@ -8,6 +8,31 @@
     <numDecimals>4</numDecimals>
     <verbose>true</verbose>
     <verboseExceptions>false</verboseExceptions>
+    <metadata>
+      <map>
+        <entry>
+          <string>corsConfigurationSettings</string>
+          <org.geoserver.security.cors.CORSConfiguration>
+            <enabled>true</enabled>
+            <allowedOriginPatterns>http://localhost:3000</allowedOriginPatterns>
+            <allowedMethods>
+              <string>GET</string>
+              <string>POST</string>
+              <string>HEAD</string>
+              <string>OPTIONS</string>
+            </allowedMethods>
+            <allowedHeaders>
+              <string>X-Requested-With</string>
+              <string>Content-Type</string>
+              <string>Accept</string>
+              <string>Origin</string>
+            </allowedHeaders>
+            <maxAge>3600</maxAge>
+            <supportsCredentials>false</supportsCredentials>
+          </org.geoserver.security.cors.CORSConfiguration>
+        </entry>
+      </map>
+    </metadata>
     <localWorkspaceIncludesPrefix>false</localWorkspaceIncludesPrefix>
     <showCreatedTimeColumnsInAdminList>false</showCreatedTimeColumnsInAdminList>
     <showModifiedTimeColumnsInAdminList>false</showModifiedTimeColumnsInAdminList>
@@ -31,7 +56,7 @@
     <queueType>UNBOUNDED</queueType>
     <imageIOCacheThreshold>10240</imageIOCacheThreshold>
   </coverageAccess>
-  <updateSequence>54</updateSequence>
+  <updateSequence>63</updateSequence>
   <featureTypeCacheSize>0</featureTypeCacheSize>
   <globalServices>true</globalServices>
   <xmlPostRequestLogBufferSize>1024</xmlPostRequestLogBufferSize>
