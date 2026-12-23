@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
-import { Home, About, ListOfItems, Map, NewUser, Services } from './LazyImports';
+import { Home, About, ListOfItems, Map, NewUser, Services, Weather } from './LazyImports';
 
 const withSuspense = (Component) => (
   <Suspense fallback={<div>Ładowanie...</div>}>
@@ -33,6 +33,10 @@ const routes = createBrowserRouter([
     path: '/services',
     element: withSuspense(Services),
   },
+  {
+        path: '/weather',
+        element: <Weather/>
+    },
   {
     path: '*',
     element: <div>404 - strona nie istnieje</div>,

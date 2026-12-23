@@ -23,78 +23,85 @@ function MapComponent() {
 
     useGeographic();
 
-    useEffect(()=>{
+    useEffect(() => {
         const map = new Map({
             target: mapRef.current,
             layers: [
 
                 new LayerGroup({
                     title: 'mapa bazowa OSM',
-                    layers:[
+                    layers: [
                         //WMS OSM
                         new TileLayer({
-                          source: new OSM(),
+                            source: new OSM(),
+                        }),
+                    ]
+                }),
+                new LayerGroup({
+                    title: 'warstwy WMS',
+                    layers: [
+                        new TileLayer({
+                            title: 'kafelki WMS Koszalin',
+                            source: new TileWMS({
+                                url: 'http://localhost:9004/geoserver/prge/wms?',
+                                params: {
+                                    //http://localhost:9004/geoserver/prge/wms?service=WMS&version=1.1.0&request=GetMap&layers=prge%3Akoszalin&bbox=316000.25%2C706000.25%2C316999.75%2C706999.75&width=768&height=768&srs=EPSG%3A2180&styles=&format=application/openlayers
+                                    'LAYERS': 'prge:koszalin',
+                                    'TILED': true
+                                },
+                                serverType: 'geoserver',
+                                transition: 0
+                            })
+                        }),
+                        new TileLayer({
+                            title: 'kafelki WMS Opatów',
+                            source: new TileWMS({
+                                url: 'http://localhost:9004/geoserver/prge/wms?',
+                                params: {
+                                    //http://localhost:9004/geoserver/prge/wms?service=WMS&version=1.1.0&request=GetMap&layers=prge%3Aopatow&bbox=7529390.279574999%2C5628999.039713467%2C7529574.647756297%2C5629230.178206831&width=612&height=768&srs=EPSG%3A2178&styles=&format=application/openlayers
+                                    'LAYERS': 'prge:opatow',
+                                    'TILED': true
+                                },
+                                serverType: 'geoserver',
+                                transition: 0
+
+                            })
                         })
                     ]
                 }),
 
 
+                new LayerGroup({
+                    title: 'warstwy WFS',
+                    layers: [
+                        new VectorLayer({
+                            title: 'kafelki WFS',
+                            source: new VectorSource({
+                                format: new GeoJSON(),
+                                url: 'http://localhost:9004/geoserver/prge/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=prge%3Akoszalin&outputFormat=application%2Fjson&maxFeatures=50&srsName=EPSG:4326'
+                            }),
+                            style: new Style({
+                                stroke: new Stroke({
+                                    color: '#1b72e1',
+                                    width: 2
 
-                new TileLayer({source: new OSM()}),
-            new TileLayer({
-                source:new TileWMS({
-                    url: 'http://localhost:9004/geoserver/prge/wms?',
-                    params: {
-                        //http://localhost:9004/geoserver/prge/wms?service=WMS&version=1.1.0&request=GetMap&layers=prge%3Akoszalin&bbox=316000.25%2C706000.25%2C316999.75%2C706999.75&width=768&height=768&srs=EPSG%3A2180&styles=&format=application/openlayers
-                        'LAYERS': 'prge:koszalin',
-                        'TILED': true
-                    },
-                    serverType: 'geoserver',
-                    transition: 0
+                                }),
+                                fill: new Fill({
+                                    color: '#30507a'
+                                })
+                            })
+                        })
+
+                    ]
                 })
-            }),
-            new TileLayer({
-                source:new TileWMS({
-                    url: 'http://localhost:9004/geoserver/prge/wms?',
-                    params: {
-                        //http://localhost:9004/geoserver/prge/wms?service=WMS&version=1.1.0&request=GetMap&layers=prge%3Aopatow&bbox=7529390.279574999%2C5628999.039713467%2C7529574.647756297%2C5629230.178206831&width=612&height=768&srs=EPSG%3A2178&styles=&format=application/openlayers
-                        'LAYERS': 'prge:opatow',
-                        'TILED': true
-                    },
-                    serverType: 'geoserver',
-                    transition: 0
-                })
-            }),
-            //WFS kafelki
-            new VectorLayer({
-                title: 'kafelki WFS',
-                source: new VectorSource({
-                    format: new GeoJSON(),
-                    url: 'http://localhost:9004/geoserver/prge/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=prge%3Akoszalin&outputFormat=application%2Fjson&maxFeatures=50&srsName=EPSG:4326'
-                }),
-                style: new Style({
-                    stroke: new Stroke({
-                        color: '#1b72e1',
-                        width: 2
-
-                    }),
-                    fill: new Fill({
-                        color: '#30507a'
-                    })
-                })
-            })
-
-
-
-
 
             ],
+
             view: new View(
                 {
-                    center: [21,52.23], zoom: 6
+                    center: [21, 52.23], zoom: 6
                 }
             )
-
 
 
         });
@@ -107,15 +114,16 @@ function MapComponent() {
         })
         map.addControl(layerSwitcher)
 
-        return()=>{
+        return () => {
             map.removeControl(layerSwitcher)
             map.setTarget(null)
         }
 
-    },[])
+    }, [])
 
     return (
         <div className='mapComponent' ref={mapRef} style={{height: '100vh'}}></div>
     );
 }
+
 export default MapComponent;
